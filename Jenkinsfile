@@ -4,7 +4,7 @@ pipeline {
 
     stages {
 
-        // Stage 1: Get project from GitHub
+        // Stage 1: Checkout source code
         stage('1. Checkout Source Code') {
             steps {
                 checkout scm
@@ -14,14 +14,14 @@ pipeline {
         // Stage 2: Run Python unit tests
         stage('2. Validate and Test') {
             steps {
-                bat '"C:\\Users\\Sunil\\AppData\\Local\\Python\\bin\\python.exe" -m unittest discover -s tests -p "test_*.py" -v'
+                bat '"C:\\Users\\venus\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe" -m unittest discover -s tests -p "test_*.py" -v'
             }
         }
 
         // Stage 3: Build Docker image
         stage('3. Build Docker Image') {
             steps {
-                bat '"C:\\Users\\Sunil\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t supermarket-inventory:latest .'
+                bat '"C:\\Users\\venus\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t supermarket-inventory:latest .'
             }
         }
 
@@ -29,13 +29,13 @@ pipeline {
         stage('4. Run Container') {
             steps {
                 bat '''
-                    "C:\\Users\\Sunil\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" rm -f supermarket-inventory-web >NUL 2>&1
-                    "C:\\Users\\Sunil\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run -d --name supermarket-inventory-web -p 8085:80 supermarket-inventory:latest
+                    "C:\\Users\\venus\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" rm -f supermarket-inventory-web 2>NUL
+                    "C:\\Users\\venus\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run -d --name supermarket-inventory-web -p 8085:80 supermarket-inventory:latest
                 '''
             }
         }
 
-        // Stage 5: Check deployment
+        // Stage 5: Deployment health check
         stage('5. Deployment Health Check') {
             steps {
                 bat '''
